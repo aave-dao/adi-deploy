@@ -32,6 +32,7 @@ custom_ethereum-testnet :=  --legacy --with-gas-price 27000000000 --force # 1 gw
 custom_megaeth := --skip-simulation
 # no Etherscan on Tempo: verify on Sourcify
 custom_tempo := --verifier sourcify --verifier-url https://contracts.tempo.xyz/
+custom_arc := --verifier sourcify
 
 # params:
 #  1 - path/file_name
@@ -72,15 +73,15 @@ deploy-emergency-registry:
 
 # Deploy Proxy Factories on all networks
 deploy-initial:
-	$(call deploy_fn,InitialDeployments,tempo)
+	$(call deploy_fn,InitialDeployments,arc)
 
 # Deploy Cross Chain Infra on all networks
 deploy-cross-chain-infra:
-	$(call deploy_fn,ccc/DeployCCC,tempo)
+	$(call deploy_fn,ccc/DeployCCC,arc)
 
 ## Deploy CCIP bridge adapters on all networks
 deploy-ccip-bridge-adapters:
-	$(call deploy_fn,adapters/DeployCCIPAdapter,tempo)
+	$(call deploy_fn,adapters/DeployCCIPAdapter,arc)
 
 ## Deploy LayerZero bridge adapters on all networks
 deploy-lz-bridge-adapters:
@@ -88,17 +89,23 @@ deploy-lz-bridge-adapters:
 
 ## Deploy HyperLane bridge adapters on all networks
 deploy-hl-bridge-adapters:
-	$(call deploy_fn,adapters/DeployHL,tempo)
+	$(call deploy_fn,adapters/DeployHL,arc)
 
 ## Deploy Wormhole Executor bridge adapters on all networks
 deploy-wormhole-executor-bridge-adapters:
-	$(call deploy_fn,adapters/DeployWormholeExecutor,tempo)
+	$(call deploy_fn,adapters/DeployWormholeExecutor,arc)
 
 ## Deploy the Ethereum adapters dedicated to the Tempo path (run after the Tempo CCC is deployed)
 deploy-tempo-ethereum-adapters:
 	$(call deploy_fn,adapters/DeployCCIPAdapter,ethereum,Ethereum_Tempo)
 	$(call deploy_fn,adapters/DeployHL,ethereum,Ethereum_Tempo)
 	$(call deploy_fn,adapters/DeployWormholeExecutor,ethereum,Ethereum_Tempo)
+
+## Deploy the Ethereum adapters for the Arc path (run after the Arc CCC is deployed)
+deploy-arc-ethereum-adapters:
+	$(call deploy_fn,adapters/DeployCCIPAdapter,ethereum,Ethereum_Arc)
+	$(call deploy_fn,adapters/DeployHL,ethereum,Ethereum_Arc)
+	$(call deploy_fn,adapters/DeployWormholeExecutor,ethereum,Ethereum_Arc)
 
 ## Deploy SameChain adapters on ethereum
 deploy-same-chain-adapters:
@@ -161,11 +168,11 @@ set-ccf-sender-adapters:
 
 # Set the bridge adapters allowed to receive messages
 set-ccr-receiver-adapters:
-	$(call deploy_fn,ccc/Set_CCR_Receivers_Adapters,tempo)
+	$(call deploy_fn,ccc/Set_CCR_Receivers_Adapters,arc)
 
 # Sets the required confirmations
 set-ccr-confirmations:
-	$(call deploy_fn,CCC/Set_CCR_Confirmations,tempo)
+	$(call deploy_fn,CCC/Set_CCR_Confirmations,arc)
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -183,7 +190,7 @@ send-direct-message:
 	$(call deploy_fn,helpers/Send_Direct_CCMessage,ethereum)
 
 deploy_mock_destination:
-	$(call deploy_fn,helpers/Deploy_Mock_destination,tempo)
+	$(call deploy_fn,helpers/Deploy_Mock_destination,arc)
 
 set-approved-ccf-senders:
 	$(call deploy_fn,helpers/Set_Approved_Senders,ethereum)

@@ -407,3 +407,17 @@ contract Tempo is BaseInitialDeployment {
     return 0x502fDdcC5586cf94BD0D313798f2006984D53DAF; // GovernanceV3Tempo.EXECUTOR_LVL_1
   }
 }
+
+contract Arc is BaseInitialDeployment {
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ARC;
+  }
+
+  function TRANSPARENT_PROXY_FACTORY() internal pure override returns (address) {
+    return 0xEB0682d148e874553008730f0686ea89db7DA412; // MiscArc.TRANSPARENT_PROXY_FACTORY
+  }
+
+  function EXECUTOR() internal pure override returns (address) {
+    return 0x913A9895BC799ACD1f3A8867b809b39D0B26a04A; // GovernanceV3Arc.EXECUTOR_LVL_1
+  }
+}

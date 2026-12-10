@@ -27,6 +27,7 @@ struct NetworkAddresses {
   Addresses megaeth;
   Addresses monad;
   Addresses tempo;
+  Addresses arc;
 }
 
 abstract contract BaseCCFSenderAdapters is BaseDeployerScript {
@@ -76,7 +77,8 @@ contract Ethereum is BaseCCFSenderAdapters {
       xlayer: _getAddresses(ChainIds.XLAYER),
       megaeth: _getAddresses(ChainIds.MEGAETH),
       monad: _getAddresses(ChainIds.MONAD),
-      tempo: _getAddresses(ChainIds.TEMPO)
+      tempo: _getAddresses(ChainIds.TEMPO),
+      arc: _getAddresses(ChainIds.ARC)
     });
 
     // polygon path
@@ -316,20 +318,37 @@ contract Ethereum is BaseCCFSenderAdapters {
     // });
 
     // Tempo
+    // bridgeAdaptersToEnable[0] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
+    //   currentChainBridgeAdapter: addresses.ccipAdapter,
+    //   destinationBridgeAdapter: networkAddresses.tempo.ccipAdapter,
+    //   destinationChainId: networkAddresses.tempo.chainId
+    // });
+    // bridgeAdaptersToEnable[1] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
+    //   currentChainBridgeAdapter: addresses.hlAdapter,
+    //   destinationBridgeAdapter: networkAddresses.tempo.hlAdapter,
+    //   destinationChainId: networkAddresses.tempo.chainId
+    // });
+    // bridgeAdaptersToEnable[2] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
+    //   currentChainBridgeAdapter: addresses.wormholeExecutorAdapter,
+    //   destinationBridgeAdapter: networkAddresses.tempo.wormholeExecutorAdapter,
+    //   destinationChainId: networkAddresses.tempo.chainId
+    // });
+
+    // Arc
     bridgeAdaptersToEnable[0] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
       currentChainBridgeAdapter: addresses.ccipAdapter,
-      destinationBridgeAdapter: networkAddresses.tempo.ccipAdapter,
-      destinationChainId: networkAddresses.tempo.chainId
+      destinationBridgeAdapter: networkAddresses.arc.ccipAdapter,
+      destinationChainId: networkAddresses.arc.chainId
     });
     bridgeAdaptersToEnable[1] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
       currentChainBridgeAdapter: addresses.hlAdapter,
-      destinationBridgeAdapter: networkAddresses.tempo.hlAdapter,
-      destinationChainId: networkAddresses.tempo.chainId
+      destinationBridgeAdapter: networkAddresses.arc.hlAdapter,
+      destinationChainId: networkAddresses.arc.chainId
     });
     bridgeAdaptersToEnable[2] = ICrossChainForwarder.ForwarderBridgeAdapterConfigInput({
       currentChainBridgeAdapter: addresses.wormholeExecutorAdapter,
-      destinationBridgeAdapter: networkAddresses.tempo.wormholeExecutorAdapter,
-      destinationChainId: networkAddresses.tempo.chainId
+      destinationBridgeAdapter: networkAddresses.arc.wormholeExecutorAdapter,
+      destinationChainId: networkAddresses.arc.chainId
     });
 
     return bridgeAdaptersToEnable;
