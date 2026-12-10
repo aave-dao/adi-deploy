@@ -195,3 +195,61 @@ contract Ethereum_Tempo is DeployWormholeExecutorAdapter {
     return remoteCCCByNetwork;
   }
 }
+
+contract Arc is DeployRemoteWormholeExecutorAdapter {
+  function WORMHOLE_CORE() internal pure override returns (address) {
+    return 0xC8aD24fC6063c41cB5C12a8e3851AafC3b3CF027;
+  }
+
+  /// @dev Arc only receives governance messages and never sends to other chains, so the quoter router,
+  /// which is only called when sending, is never used. Wormhole has no on-chain quoter router on Arc and
+  /// the constructor rejects address(0), so the Arc Wormhole Executor is passed as a placeholder.
+  function EXECUTOR_QUOTER_ROUTER() internal pure override returns (address) {
+    return 0xCD6b0d9635862e715FD8e2df335f8D0fF20Bb798;
+  }
+
+  /// @dev receive-only
+  function REFUND_ADDRESS() internal pure override returns (address) {
+    return address(0);
+  }
+
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ARC;
+  }
+}
+
+/// @dev Ethereum adapter for the Arc path
+contract Ethereum_Arc is DeployWormholeExecutorAdapter {
+  function WORMHOLE_CORE() internal pure override returns (address) {
+    return 0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B;
+  }
+
+  function EXECUTOR_QUOTER_ROUTER() internal pure override returns (address) {
+    return 0xF22F1c0A3a8Cb42F695601731974784C499C4EF3;
+  }
+
+  function REFUND_ADDRESS() internal view override returns (address) {
+    return _getAddresses(TRANSACTION_NETWORK()).crossChainController;
+  }
+
+  /// @dev Arc CrossChainController, from deployments/arc.json
+  function ARC_CCC() internal view virtual returns (address) {
+    return _getAddresses(ChainIds.ARC).crossChainController;
+  }
+
+  function PROVIDER_GAS_LIMIT() internal pure override returns (uint256) {
+    return 200_000;
+  }
+
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ETHEREUM;
+  }
+
+  function REMOTE_CCC_BY_NETWORK() internal view override returns (RemoteCCC[] memory) {
+    RemoteCCC[] memory remoteCCCByNetwork = new RemoteCCC[](1);
+    remoteCCCByNetwork[0].chainId = ChainIds.ARC;
+    remoteCCCByNetwork[0].crossChainController = ARC_CCC();
+
+    return remoteCCCByNetwork;
+  }
+}

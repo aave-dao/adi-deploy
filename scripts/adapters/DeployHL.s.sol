@@ -236,3 +236,46 @@ contract Ethereum_Tempo is DeployHLAdapter {
     return remoteCCCByNetwork;
   }
 }
+
+contract Arc is DeployHLAdapter {
+  function HL_MAIL_BOX() internal pure override returns (address) {
+    return 0x7f50C5776722630a0024fAE05fDe8b47571D7B39;
+  }
+
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ARC;
+  }
+
+  function REMOTE_CCC_BY_NETWORK() internal view override returns (RemoteCCC[] memory) {
+    RemoteCCC[] memory remoteCCCByNetwork = new RemoteCCC[](1);
+    remoteCCCByNetwork[0].chainId = ChainIds.ETHEREUM;
+    remoteCCCByNetwork[0].crossChainController = _getAddresses(ChainIds.ETHEREUM)
+      .crossChainController;
+
+    return remoteCCCByNetwork;
+  }
+}
+
+/// @dev Ethereum adapter for the Arc path
+contract Ethereum_Arc is DeployHLAdapter {
+  function HL_MAIL_BOX() internal pure override returns (address) {
+    return 0xc005dc82818d67AF737725bD4bf75435d065D239;
+  }
+
+  /// @dev Arc CrossChainController, from deployments/arc.json
+  function ARC_CCC() internal view virtual returns (address) {
+    return _getAddresses(ChainIds.ARC).crossChainController;
+  }
+
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ETHEREUM;
+  }
+
+  function REMOTE_CCC_BY_NETWORK() internal view override returns (RemoteCCC[] memory) {
+    RemoteCCC[] memory remoteCCCByNetwork = new RemoteCCC[](1);
+    remoteCCCByNetwork[0].chainId = ChainIds.ARC;
+    remoteCCCByNetwork[0].crossChainController = ARC_CCC();
+
+    return remoteCCCByNetwork;
+  }
+}

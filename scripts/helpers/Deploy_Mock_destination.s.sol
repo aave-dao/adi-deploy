@@ -141,3 +141,9 @@ contract Tempo is BaseMockDestination {
     return ChainIds.TEMPO;
   }
 }
+
+contract Arc is BaseMockDestination {
+  function TRANSACTION_NETWORK() internal pure virtual override returns (uint256) {
+    return ChainIds.ARC;
+  }
+}

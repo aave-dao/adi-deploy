@@ -74,6 +74,7 @@ xlayer="${RPC_XLAYER}"
 megaeth="${RPC_MEGAETH}"
 monad="${RPC_MONAD}"
 tempo="${RPC_TEMPO}"
+arc="${RPC_ARC}"
 
 [etherscan]
 ethereum={key="${ETHERSCAN_API_KEY}", chain=1 }

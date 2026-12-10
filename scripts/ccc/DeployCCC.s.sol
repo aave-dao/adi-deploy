@@ -238,3 +238,14 @@ contract Tempo is BaseCCCNetworkDeployment {
     return ChainIds.TEMPO;
   }
 }
+
+contract Arc is BaseCCCNetworkDeployment {
+  /// @dev Chainlink "AAVE Network Emergency Count (Arc)"
+  function CL_EMERGENCY_ORACLE() internal pure override returns (address) {
+    return 0xEd288826d3c2Dbb962534f4085073931aD7eeC93;
+  }
+
+  function TRANSACTION_NETWORK() internal pure override returns (uint256) {
+    return ChainIds.ARC;
+  }
+}
