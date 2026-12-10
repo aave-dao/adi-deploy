@@ -1,0 +1,67 @@
+scripts/ccc/Set_CCF_Sender_Adapters.s.sol
+  s_707d8b18a996d1::t_11d4fc002d0f8f 321-337,340-341,345-346,350-351
+  s_707d8b18a996d1::t_31895e758fb5b1 30
+  s_707d8b18a996d1::t_b23612d9979cb5 80-81
+foundry.toml
+  s_707d8b18a996d1::t_96b9d4bbf271c8 77
+scripts/adapters/DeployWormholeExecutor.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 198-239,244-255
+  s_44f08fbafc0caa::t_d1f2235bec2276 240-243
+scripts/adapters/DeployHL.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 239-281
+.env.example
+  s_707d8b18a996d1::t_96b9d4bbf271c8 45
+scripts/ccc/DeployCCC.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 241-251
+scripts/ccc/Set_CCR_Receivers_Adapters.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 564-587
+scripts/ccc/Set_CCR_Confirmations.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 448-465
+scripts/helpers/Deploy_Mock_destination.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 144-149
+scripts/helpers/Send_Direct_CCMessage.s.sol
+  s_707d8b18a996d1::t_bdc8ca5bb3755c 40
+Makefile
+  s_707d8b18a996d1::t_96b9d4bbf271c8 35,76,80,84,92,96,104-109,171,175,193
+scripts/adapters/DeployCCIPAdapter.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 302-352
+scripts/InitialDeployments.s.sol
+  s_707d8b18a996d1::t_a20dccab993f4d 410-418,423
+  s_707d8b18a996d1::t_5e01e15b606cea 419-422
+foundry.lock
+  s_707d8b18a996d1::t_f25a068550d40c 3
+lib/aave-delivery-infrastructure
+  s_c2f9ff8c176aba::t_48e5ebdfc20a82 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "26abd22d9f7d5cfdd9740c5815429eab1f3a79ed",
+  "prompts": {},
+  "sessions": {
+    "s_44f08fbafc0caa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7c547e07-5ccc-4d7a-8a85-19929ce67f61",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "AyushKaul <ayushk.kaul3@gmail.com>"
+    },
+    "s_707d8b18a996d1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "87352e72-5ee4-41c0-9c26-d01100883425",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "AyushKaul <ayushk.kaul3@gmail.com>"
+    },
+    "s_c2f9ff8c176aba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ea2ea0e3-d2ec-46ba-bb63-7266e1fdaba6",
+        "model": "unknown"
+      },
+      "human_author": "AyushKaul <ayushk.kaul3@gmail.com>"
+    }
+  }
+}
